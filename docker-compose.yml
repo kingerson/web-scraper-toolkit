@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  scraper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=production
+      - LOG_LEVEL=info
+      - BROWSER_HEADLESS=true
+      - BROWSER_MAX_INSTANCES=3
+      - RATE_LIMIT_MAX_REQUESTS=10
+      - RATE_LIMIT_WINDOW_MS=60000
+      - PROXY_ENABLED=false
+      - STORAGE_TYPE=json
+      - STORAGE_PATH=/app/output
+    volumes:
+      - ./output:/app/output
+    cap_add:
+      - SYS_ADMIN
+    shm_size: "1gb"
+    restart: unless-stopped
